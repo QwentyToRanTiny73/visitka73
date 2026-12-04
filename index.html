@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Денис Емельянов — Энолог-консультант</title>
 
-<meta name="description" content="Энолог-консультант, винодел и виноградарь из Ялты. Сопровождение малых хозяйств Крыма от диагностики виноградника до стабилизации и розлива. Лаборатория ВНИИВиВ «Магарач» и собственная производственная площадка в Краснокаменке.">
+<meta name="description" content="Денис Емельянов, энолог-консультант и магистр садоводства. Сопровождение винодельческих хозяйств, проекты по цитрусовым, оранжереям и питомникам в Крыму и на юге России.">
 <meta name="author" content="Денис Емельянов">
 <meta name="theme-color" content="#5C1A1B">
 
@@ -35,9 +35,9 @@
 <style>
 :root {
   /* ─── Surfaces ─── */
-  --bg:            #F5F1EA;
+  --bg:            #F4F1E7;
   --surface:       #FFFFFF;
-  --surface-soft:  #EDE7DD;
+  --surface-soft:  #E5E8DA;
   --rule:          rgba(28, 28, 28, 0.12);
   --rule-strong:   rgba(28, 28, 28, 0.22);
 
@@ -760,6 +760,8 @@ a.contact-value:hover {
   .service-body  { grid-area: body; }
 }
 </style>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js" defer></script>
 </head>
 <body>
 
@@ -826,10 +828,11 @@ a.contact-value:hover {
   <section id="home" class="hero">
     <h1 class="hero-name">Денис Емельянов</h1>
     <p class="hero-roles">Энолог-консультант &middot; Винодел &middot; Виноградарь</p>
-    <p class="hero-lead">Сопровождаю малые хозяйства Крыма на всех этапах — от диагностики виноградника до стабилизации и розлива. Работаю на стыке лаборатории &laquo;Магарача&raquo; и собственной производственной площадки в Краснокаменке.</p>
+    <p class="hero-lead">Сопровождаю винодельческие хозяйства от диагностики виноградника до розлива. Консультирую по проектам выращивания цитрусовых, обустройства оранжерей и закладки питомников.</p>
     <div class="hero-actions">
       <a href="#services" class="btn-primary">Услуги и цены</a>
       <a href="#contacts" class="btn-ghost">Связаться</a>
+      <a href="#garden" class="btn-ghost">Садоводство</a>
     </div>
   </section>
   <!-- ══════════ TRUST STRIP ══════════ -->
@@ -995,6 +998,37 @@ a.contact-value:hover {
   </section>
 
   <!-- ══════════ EDUCATION ══════════ -->
+  <section id="garden" class="garden" aria-labelledby="garden-title">
+    <h2 class="section-title" id="garden-title">Цитрусовые, оранжереи и питомники</h2>
+    <p class="garden-intro">Магистратура по садоводству, профиль «Управление плодоводческим предприятием». Помогаю оценить участок, спланировать закупки и организовать запуск проекта в Крыму и на юге России.</p>
+    <div class="garden-grid" id="garden-works">
+      <article class="garden-slide">
+        <h3>Ведение проекта по цитрусовым</h3>
+        <p>Оценка условий участка, подбор культур и сортов под задачи хозяйства, план посадок и сопровождение первого сезона.</p>
+      </article>
+      <article class="garden-slide">
+        <h3>Оранжереи</h3>
+        <p>Подготовка технического задания, планировка зон выращивания и требования к освещению, поливу, вентиляции и зимовке растений.</p>
+      </article>
+      <article class="garden-slide">
+        <h3>Проектирование и комплектация питомника</h3>
+        <p>План размещения производственных зон, подбор поставщиков и сопровождение закупки посадочного материала и оборудования.</p>
+      </article>
+      <article class="garden-slide">
+        <h3>Посадка в открытый грунт</h3>
+        <p>Оценка почвы, микроклимата и риска заморозков, выбор места и сроков высадки, рекомендации по уходу после посадки.</p>
+      </article>
+    </div>
+    <div class="garden-controls" hidden>
+      <button type="button" data-direction="-1" aria-controls="garden-works">Назад</button>
+      <button type="button" data-direction="1" aria-controls="garden-works">Далее</button>
+      <button type="button" data-autoplay aria-controls="garden-works">Пауза</button>
+      <span data-counter aria-hidden="true"></span>
+      <span class="garden-announcement" role="status"></span>
+    </div>
+    <p class="garden-contact"><a href="#contacts">Обсудить проект</a></p>
+  </section>
+
   <section id="education">
     <p class="section-label">Образование</p>
     <h2 class="section-title">Академическая база</h2>
@@ -1005,7 +1039,7 @@ a.contact-value:hover {
         <p class="edu-period">2022 — 2024</p>
         <h3 class="edu-degree">Магистр</h3>
         <p class="edu-inst">Севастопольский государственный университет</p>
-        <p class="edu-spec">Садоводство</p>
+        <p class="edu-spec">Садоводство · Управление плодоводческим предприятием</p>
       </article>
 
       <article class="edu-item">
