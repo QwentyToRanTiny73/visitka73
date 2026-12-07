@@ -325,7 +325,7 @@ section {
 
 .service {
   display: grid;
-  grid-template-columns: 88px 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-4);
   align-items: start;
   padding: var(--space-5) 0;
@@ -337,15 +337,6 @@ section {
   border-bottom: 1px solid var(--rule);
 }
 
-.service-num {
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4vw + 0.5rem, 3rem);
-  font-weight: 400;
-  line-height: 0.95;
-  color: var(--text-faint);
-  letter-spacing: var(--track-tight);
-  font-variant-numeric: lining-nums;
-}
 
 .service-body {
   display: flex;
@@ -745,26 +736,20 @@ a.contact-value:hover {
     padding: var(--space-4) 0 var(--space-5);
   }
 
-  /* Services: number + price share top row, body underneath */
   .service {
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "num   price"
-      "body  body";
-    column-gap: var(--space-3);
+    grid-template-columns: 1fr;
     row-gap: var(--space-2);
     padding: var(--space-4) 0;
   }
-  .service-num   { grid-area: num; font-size: var(--fs-xl); padding-top: 4px; }
-  .service-price { grid-area: price; justify-self: end; align-self: center; padding-top: 0; }
-  .service-body  { grid-area: body; }
+  .service-price { padding-top: 0; }
 }
 </style>
 <link rel="stylesheet" href="garden.css">
 <link rel="stylesheet" href="work-navigation.css">
+<link rel="stylesheet" href="wine.css">
 <script src="garden.js" defer></script>
 </head>
-<body>
+<body class="wine-page">
 
 <header class="work-header">
   <nav class="work-navigation" aria-label="Формат работы">
@@ -836,14 +821,20 @@ a.contact-value:hover {
 <main>
 
   <!-- ══════════ HOME ══════════ -->
-  <section id="home" class="hero">
-    <h1 class="hero-name">Денис Емельянов</h1>
-    <p class="hero-roles">Энолог-консультант &middot; Винодел &middot; Виноградарь</p>
-    <p class="hero-lead">Сопровождаю винодельческие хозяйства от диагностики виноградника до розлива. Консультирую по проектам выращивания цитрусовых, обустройства оранжерей и закладки питомников.</p>
-    <div class="hero-actions">
-      <a href="#services" class="btn-primary">Услуги и цены</a>
-      <a href="#contacts" class="btn-ghost">Связаться</a>
-      <a href="#garden" class="btn-ghost">Садоводство</a>
+  <section id="home" class="hero" aria-labelledby="wine-title">
+    <div class="hero-content">
+      <p class="hero-location">Ялта · Выезд по Крыму и югу России</p>
+      <h1 class="hero-name" id="wine-title">Денис Емельянов</h1>
+      <p class="hero-roles">Энолог-консультант · Винодел · Виноградарь</p>
+      <p class="hero-lead">Сопровождаю винодельческие хозяйства от диагностики виноградника до розлива. Консультирую по проектам выращивания цитрусовых, обустройства оранжерей и закладки питомников.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Услуги и цены</a>
+        <a href="#contacts" class="btn-ghost">Связаться</a>
+        <a href="#garden" class="hero-garden">Садоводство</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="wine-hero.webp" alt="" width="900" height="1125" fetchpriority="high">
     </div>
   </section>
   <!-- ══════════ TRUST STRIP ══════════ -->
@@ -870,7 +861,6 @@ a.contact-value:hover {
     <div class="services-list">
 
       <article class="service">
-        <span class="service-num" aria-hidden="true">01</span>
         <div class="service-body">
           <h3 class="service-title">Аудит хозяйства</h3>
           <p class="service-desc">Выезд на 1–2 дня. Осмотр виноградника, оценка состояния винодельни, анализ оборудования и технологических процессов. Письменный отчёт с точками роста.</p>
@@ -879,7 +869,6 @@ a.contact-value:hover {
       </article>
 
       <article class="service">
-        <span class="service-num" aria-hidden="true">02</span>
         <div class="service-body">
           <h3 class="service-title">Сопровождение цикла винификации</h3>
           <p class="service-desc">От сбора винограда до завершения ферментации. Технологические карты, лабораторный контроль, корректировка процессов в реальном времени.</p>
@@ -888,7 +877,6 @@ a.contact-value:hover {
       </article>
 
       <article class="service">
-        <span class="service-num" aria-hidden="true">03</span>
         <div class="service-body">
           <h3 class="service-title">Лабораторное сопровождение</h3>
           <p class="service-desc">Сахар, кислотность, SO&#x2082;, микробиология. Интерпретация результатов и технологические решения на базе лаборатории &laquo;Магарач&raquo;.</p>
@@ -897,7 +885,6 @@ a.contact-value:hover {
       </article>
 
       <article class="service">
-        <span class="service-num" aria-hidden="true">04</span>
         <div class="service-body">
           <h3 class="service-title">Разработка стиля вина</h3>
           <p class="service-desc">Целевой профиль, технологическая карта, подбор сортов и режимов. От идеи до первого тиража.</p>
@@ -906,7 +893,6 @@ a.contact-value:hover {
       </article>
 
       <article class="service">
-        <span class="service-num" aria-hidden="true">05</span>
         <div class="service-body">
           <h3 class="service-title">Подготовка к розливу</h3>
           <p class="service-desc">Стабилизация, фильтрация, оклейка, контроль перед розливом. Сопровождение партии до бутылки.</p>
@@ -915,7 +901,6 @@ a.contact-value:hover {
       </article>
 
       <article class="service">
-        <span class="service-num" aria-hidden="true">06</span>
         <div class="service-body">
           <h3 class="service-title">Решение конкретных проблем</h3>
           <p class="service-desc">Окисление, нестабильность, посторонние тона, дефекты розлива. Диагностика причины и план действий.</p>

@@ -1,0 +1,203 @@
+.wine-page {
+  --bg: #f6f0e7;
+  --surface: #fffaf3;
+  --text: #291b1c;
+  --bordeaux: #601e31;
+  --bordeaux-strong: #431222;
+  --bordeaux-tint: #f0e1e4;
+  --rule: #decfc2;
+  --text-muted: #645451;
+  background: var(--bg);
+}
+
+.wine-page main,
+.wine-page .nav-inner,
+.wine-page .page-footer-inner {
+  max-width: 1120px;
+}
+
+.wine-page main section[id] {
+  scroll-margin-top: 64px;
+}
+
+.wine-page .hero {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  max-width: none;
+  min-width: 0;
+  margin-top: 24px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 7% 15%, #642538, #30101c 68%);
+  color: #fff6eb;
+}
+
+.hero-content {
+  align-self: center;
+  padding: clamp(24px, 5vw, 64px);
+}
+
+.hero-location {
+  margin-bottom: 14px;
+  color: #eed1a7;
+  font-size: .75rem;
+  letter-spacing: .075em;
+}
+
+.wine-page .hero-name {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  line-height: .96;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.wine-page .hero-roles {
+  margin-bottom: 16px;
+  color: #f1d0bb;
+}
+
+.wine-page .hero-lead {
+  margin-bottom: 26px;
+  color: #f2e2db;
+  font-size: .9375rem;
+}
+
+.wine-page .hero-actions {
+  gap: 10px 12px;
+}
+
+.wine-page .hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+}
+
+.wine-page .hero .btn-primary {
+  background: #e7c696;
+  border-color: #e7c696;
+  color: #33101e;
+}
+
+.wine-page .hero .btn-primary:hover {
+  background: #f3dbb7;
+  border-color: #f3dbb7;
+}
+
+.wine-page .hero .btn-ghost {
+  color: inherit;
+  border-color: #bb8b8b;
+}
+
+.wine-page .hero .btn-ghost:hover {
+  background: #6a3545;
+}
+
+.hero-garden {
+  color: #f2d2a4;
+  font-size: var(--fs-sm);
+  text-underline-offset: .3em;
+}
+
+.wine-page .hero a:focus-visible {
+  outline: 2px solid #f3d9b4;
+  outline-offset: 3px;
+}
+
+.hero-photo {
+  background: #4a2224;
+  position: relative;
+  overflow: hidden;
+  min-height: 475px;
+}
+
+.hero-photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgb(255 224 174 / .55);
+  pointer-events: none;
+}
+
+.wine-page .trust {
+  margin-top: 24px;
+  padding: 24px clamp(16px, 3vw, 32px);
+  background: #f0e5d8;
+  border-color: #dac2aa;
+}
+
+.wine-page .trust-name,
+.wine-page .section-title {
+  color: var(--bordeaux-strong);
+}
+
+.wine-page .section-title {
+  font-size: var(--fs-2xl);
+}
+
+.wine-page .service-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.wine-page .service {
+  transition: background-color .24s ease;
+}
+
+.wine-page .service:hover {
+  background-color: #efe3d777;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo img {
+    animation: wine-photo-entrance .95s ease-out both;
+  }
+
+  @keyframes wine-photo-entrance {
+    from { opacity: .65; transform: scale(1.035); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wine-page *,
+  .wine-page *::before,
+  .wine-page *::after {
+    transition-duration: 0s;
+  }
+}
+
+@media (max-width: 750px) {
+  .wine-page .hero {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+  }
+
+  .hero-photo {
+    min-height: clamp(220px, 62vw, 390px);
+  }
+
+  .hero-photo img {
+    object-position: center 52%;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero-content {
+    padding: 24px 18px;
+  }
+
+  .wine-page .hero-name {
+    font-size: 2.7rem;
+  }
+}
