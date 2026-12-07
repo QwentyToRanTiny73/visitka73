@@ -1,0 +1,254 @@
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --paper: #f4f1e7;
+  --ink: #1c1c1c;
+  --muted: #514d46;
+  --rule: #cec8b9;
+  --wine: #5c1a1b;
+  --wine-dark: #3f1112;
+  --olive-tint: #e5e8da;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--font-sans);
+}
+
+h1, h2, h3, p, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font: 600 1.75rem/1.05 var(--font-serif);
+}
+
+.remote-main,
+.remote-footer {
+  max-width: 960px;
+  padding-inline: 20px;
+  margin-inline: auto;
+}
+
+.remote-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 56px);
+  align-items: end;
+  padding-block: clamp(48px, 8vw, 104px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.remote-label {
+  margin-bottom: 16px;
+  color: var(--wine);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.remote-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  text-wrap: balance;
+  letter-spacing: -.025em;
+}
+
+.remote-hero-intro p,
+.remote-about p,
+.remote-contact p {
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.remote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.remote-hero .remote-actions {
+  margin-top: 20px;
+}
+
+.remote-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--wine);
+  border-radius: 3px;
+  background: var(--wine);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.remote-button:hover {
+  background: var(--wine-dark);
+}
+
+.remote-button-outline {
+  background: transparent;
+  color: var(--wine);
+}
+
+.remote-button-outline:hover {
+  background: #f0dfda;
+}
+
+.remote-main a:focus-visible,
+.remote-footer a:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+
+.remote-section {
+  padding-block: clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.remote-section h2,
+.remote-contact h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  letter-spacing: -.015em;
+  margin-bottom: 20px;
+}
+
+.remote-offerings,
+.remote-projects {
+  display: grid;
+  gap: 16px;
+}
+
+.remote-offerings {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.remote-offering {
+  padding: clamp(16px, 3vw, 28px);
+  border-top: 2px solid var(--wine);
+  background: #fffdf7;
+}
+
+.remote-offering h3 {
+  margin-bottom: 20px;
+}
+
+.remote-offering dt {
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.remote-offering dd,
+.remote-project p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.remote-offering dd + dt {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  margin-top: 14px;
+}
+
+.remote-projects {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.remote-project-link {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.remote-project-link:hover {
+  color: var(--wine);
+}
+
+.remote-project-link h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: .15em;
+}
+
+.remote-project-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: var(--olive-tint);
+}
+
+.remote-project h3 {
+  margin-top: 12px;
+}
+
+.remote-about,
+.remote-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 12px 24px;
+}
+
+.remote-about h2 {
+  margin-bottom: 0;
+}
+
+.remote-contact {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(20px, 4vw, 40px);
+  margin-block: clamp(32px, 5vw, 56px);
+  border-top: 2px solid #5c6b3d;
+  background: var(--olive-tint);
+}
+
+.remote-contact h2 {
+  margin-bottom: 12px;
+}
+
+.remote-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px 36px;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.remote-footer a {
+  color: var(--wine);
+}
+
+@media (max-width: 720px) {
+  .remote-hero,
+  .remote-contact,
+  .remote-about {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 580px) {
+  .remote-offerings,
+  .remote-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .remote-projects {
+    gap: 24px;
+  }
+}

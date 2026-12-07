@@ -761,12 +761,23 @@ a.contact-value:hover {
 }
 </style>
 <link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="work-navigation.css">
 <script src="garden.js" defer></script>
 </head>
 <body>
 
+<header class="work-header">
+  <nav class="work-navigation" aria-label="Формат работы">
+    <a class="work-brand" href="./">Денис Емельянов</a>
+    <div class="work-navigation-links">
+      <a href="./" aria-current="page">Очная работа</a>
+      <a href="remote.html">Удалённая работа</a>
+    </div>
+  </nav>
+</header>
+
 <!-- ══════════ NAV ══════════ -->
-<nav>
+<nav aria-label="Разделы очной визитки">
   <div class="nav-inner">
     <a href="#home" class="nav-link active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
