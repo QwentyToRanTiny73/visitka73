@@ -396,77 +396,6 @@ section {
   color: var(--bordeaux-strong);
 }
 
-#services {
-  scroll-margin-top: 4rem;
-}
-
-.service-modes {
-  border: 0;
-  min-inline-size: 0;
-}
-
-.service-modes legend {
-  margin-bottom: var(--space-2);
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-}
-
-.service-options {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  margin-bottom: var(--space-4);
-}
-
-.service-options label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  font-size: var(--fs-sm);
-  cursor: pointer;
-}
-
-.service-options input {
-  accent-color: var(--bordeaux);
-}
-
-.service-options label:has(input:checked) {
-  color: var(--bordeaux);
-  background: var(--bordeaux-tint);
-}
-
-.service-options label:has(input:focus-visible) {
-  outline: 2px solid var(--bordeaux);
-  outline-offset: -2px;
-}
-
-.service-modes:has(#mode-onsite:checked) #services-remote,
-.service-modes:has(#mode-remote:checked) #services-onsite {
-  display: none;
-}
-
-.service-mode-heading {
-  margin-bottom: var(--space-2);
-}
-
-.remote-request {
-  margin-top: var(--space-5);
-  padding: clamp(16px, 4vw, 32px);
-  border-top: 1px solid var(--olive);
-  background: var(--surface-soft);
-}
-
-.remote-request .service-desc {
-  margin: var(--space-2) 0 var(--space-3);
-}
-
 /* ── PRINCIPLES (italic pull-quote, no box) ── */
 .principles {
   margin-top: var(--space-7);
@@ -832,12 +761,23 @@ a.contact-value:hover {
 }
 </style>
 <link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="work-navigation.css">
 <script src="garden.js" defer></script>
 </head>
 <body>
 
+<header class="work-header">
+  <nav class="work-navigation" aria-label="Формат работы">
+    <a class="work-brand" href="./">Денис Емельянов</a>
+    <div class="work-navigation-links">
+      <a href="./" aria-current="page">Очная работа</a>
+      <a href="remote.html">Удалённая работа</a>
+    </div>
+  </nav>
+</header>
+
 <!-- ══════════ NAV ══════════ -->
-<nav>
+<nav aria-label="Разделы очной визитки">
   <div class="nav-inner">
     <a href="#home" class="nav-link active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
@@ -901,7 +841,7 @@ a.contact-value:hover {
     <p class="hero-roles">Энолог-консультант &middot; Винодел &middot; Виноградарь</p>
     <p class="hero-lead">Сопровождаю винодельческие хозяйства от диагностики виноградника до розлива. Консультирую по проектам выращивания цитрусовых, обустройства оранжерей и закладки питомников.</p>
     <div class="hero-actions">
-      <a href="#services" class="btn-primary">Услуги и форматы работы</a>
+      <a href="#services" class="btn-primary">Услуги и цены</a>
       <a href="#contacts" class="btn-ghost">Связаться</a>
       <a href="#garden" class="btn-ghost">Садоводство</a>
     </div>
@@ -927,110 +867,68 @@ a.contact-value:hover {
     <p class="section-label">Услуги и цены</p>
     <h2 class="section-title">Чем могу помочь</h2>
 
-    <fieldset class="service-modes">
-      <legend>Формат работы</legend>
-      <div class="service-options">
-        <label><input id="mode-onsite" type="radio" name="service-mode" aria-controls="services-onsite" checked> Очно</label>
-        <label><input id="mode-remote" type="radio" name="service-mode" aria-controls="services-remote"> Удалённо</label>
-      </div>
-      <div id="services-onsite">
-        <h3 class="service-title service-mode-heading">Работа на месте</h3>
-        <p class="service-desc">Выезжаю в хозяйства Крыма и юга России, когда нужно осмотреть участок, оборудование или производство.</p>
+    <div class="services-list">
 
-        <div class="services-list">
-
-          <article class="service">
-            <span class="service-num" aria-hidden="true">01</span>
-            <div class="service-body">
-              <h3 class="service-title">Аудит хозяйства</h3>
-              <p class="service-desc">Выезд на 1–2 дня. Осмотр виноградника, оценка состояния винодельни, анализ оборудования и технологических процессов. Письменный отчёт с точками роста.</p>
-            </div>
-            <span class="service-price">от 25 000&nbsp;&#8381;</span>
-          </article>
-
-          <article class="service">
-            <span class="service-num" aria-hidden="true">02</span>
-            <div class="service-body">
-              <h3 class="service-title">Сопровождение цикла винификации</h3>
-              <p class="service-desc">От сбора винограда до завершения ферментации. Технологические карты, лабораторный контроль, корректировка процессов в реальном времени.</p>
-            </div>
-            <span class="service-price">от 80 000&nbsp;&#8381;&thinsp;/&thinsp;сезон</span>
-          </article>
-
-          <article class="service">
-            <span class="service-num" aria-hidden="true">03</span>
-            <div class="service-body">
-              <h3 class="service-title">Лабораторное сопровождение</h3>
-              <p class="service-desc">Сахар, кислотность, SO&#x2082;, микробиология. Интерпретация результатов и технологические решения на базе лаборатории &laquo;Магарач&raquo;.</p>
-            </div>
-            <span class="service-price">от 5 000&nbsp;&#8381;&thinsp;/&thinsp;пакет</span>
-          </article>
-
-          <article class="service">
-            <span class="service-num" aria-hidden="true">04</span>
-            <div class="service-body">
-              <h3 class="service-title">Разработка стиля вина</h3>
-              <p class="service-desc">Целевой профиль, технологическая карта, подбор сортов и режимов. От идеи до первого тиража.</p>
-            </div>
-            <span class="service-price">от 50 000&nbsp;&#8381;&thinsp;/&thinsp;проект</span>
-          </article>
-
-          <article class="service">
-            <span class="service-num" aria-hidden="true">05</span>
-            <div class="service-body">
-              <h3 class="service-title">Подготовка к розливу</h3>
-              <p class="service-desc">Стабилизация, фильтрация, оклейка, контроль перед розливом. Сопровождение партии до бутылки.</p>
-            </div>
-            <span class="service-price">от 20 000&nbsp;&#8381;&thinsp;/&thinsp;партия</span>
-          </article>
-
-          <article class="service">
-            <span class="service-num" aria-hidden="true">06</span>
-            <div class="service-body">
-              <h3 class="service-title">Решение конкретных проблем</h3>
-              <p class="service-desc">Окисление, нестабильность, посторонние тона, дефекты розлива. Диагностика причины и план действий.</p>
-            </div>
-            <span class="service-price">от 15 000&nbsp;&#8381;&thinsp;/&thinsp;выезд</span>
-          </article>
-
+      <article class="service">
+        <span class="service-num" aria-hidden="true">01</span>
+        <div class="service-body">
+          <h3 class="service-title">Аудит хозяйства</h3>
+          <p class="service-desc">Выезд на 1–2 дня. Осмотр виноградника, оценка состояния винодельни, анализ оборудования и технологических процессов. Письменный отчёт с точками роста.</p>
         </div>
+        <span class="service-price">от 25 000&nbsp;&#8381;</span>
+      </article>
 
-        <aside class="principles">
-          <p class="principles-quote">Не беру в работу больше клиентов, чем могу качественно сопровождать. Работаю только с хозяйствами от 0,5 до 20 га, готовыми к рекомендациям.</p>
-          <p class="principles-note">Цены ориентировочные. Итоговая стоимость обсуждается после первичной диагностики задачи.</p>
-        </aside>
-      </div>
-
-      <div id="services-remote">
-        <h3 class="service-title service-mode-heading">Консультации и проектная работа онлайн</h3>
-        <p class="service-desc">Обсудим задачу на видеозвонке. По фотографиям, анализам и документам помогу определить следующие шаги для винодельни, виноградника или садоводческого проекта.</p>
-
-        <div class="works-grid">
-          <article class="work">
-            <h4 class="work-title">Разбор лабораторных анализов</h4>
-            <p class="work-desc">Интерпретирую результаты по суслу и вину и подскажу, какие показатели стоит перепроверить или отслеживать дальше.</p>
-          </article>
-          <article class="work">
-            <h4 class="work-title">Разбор технологической проблемы</h4>
-            <p class="work-desc">Изучу технологические записи и результаты замеров, чтобы наметить причины окисления, нестабильности или других дефектов и предложить план проверки.</p>
-          </article>
-          <article class="work">
-            <h4 class="work-title">Технологическая карта вина</h4>
-            <p class="work-desc">Помогу описать целевой стиль вина, подобрать режимы работы и определить, что контролировать на каждом этапе.</p>
-          </article>
-          <article class="work">
-            <h4 class="work-title">Планирование садоводческого проекта</h4>
-            <p class="work-desc">Разберу план участка и требования к цитрусовому проекту, оранжерее или питомнику. Помогу составить техническое задание и список закупок.</p>
-          </article>
+      <article class="service">
+        <span class="service-num" aria-hidden="true">02</span>
+        <div class="service-body">
+          <h3 class="service-title">Сопровождение цикла винификации</h3>
+          <p class="service-desc">От сбора винограда до завершения ферментации. Технологические карты, лабораторный контроль, корректировка процессов в реальном времени.</p>
         </div>
+        <span class="service-price">от 80 000&nbsp;&#8381;&thinsp;/&thinsp;сезон</span>
+      </article>
 
-        <div class="remote-request">
-          <h4 class="service-title">Обсудить удалённую задачу</h4>
-          <p class="service-desc">Опишите задачу и желаемый результат. Если есть фото, анализы или план участка, приложите их к письму. Объём, сроки и стоимость согласуем после знакомства с материалами.</p>
-          <a class="btn-primary" href="mailto:sherllocked221b@yandex.ru?subject=%D0%A3%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F">Написать на email</a>
+      <article class="service">
+        <span class="service-num" aria-hidden="true">03</span>
+        <div class="service-body">
+          <h3 class="service-title">Лабораторное сопровождение</h3>
+          <p class="service-desc">Сахар, кислотность, SO&#x2082;, микробиология. Интерпретация результатов и технологические решения на базе лаборатории &laquo;Магарач&raquo;.</p>
         </div>
-      </div>
-    </fieldset>
+        <span class="service-price">от 5 000&nbsp;&#8381;&thinsp;/&thinsp;пакет</span>
+      </article>
+
+      <article class="service">
+        <span class="service-num" aria-hidden="true">04</span>
+        <div class="service-body">
+          <h3 class="service-title">Разработка стиля вина</h3>
+          <p class="service-desc">Целевой профиль, технологическая карта, подбор сортов и режимов. От идеи до первого тиража.</p>
+        </div>
+        <span class="service-price">от 50 000&nbsp;&#8381;&thinsp;/&thinsp;проект</span>
+      </article>
+
+      <article class="service">
+        <span class="service-num" aria-hidden="true">05</span>
+        <div class="service-body">
+          <h3 class="service-title">Подготовка к розливу</h3>
+          <p class="service-desc">Стабилизация, фильтрация, оклейка, контроль перед розливом. Сопровождение партии до бутылки.</p>
+        </div>
+        <span class="service-price">от 20 000&nbsp;&#8381;&thinsp;/&thinsp;партия</span>
+      </article>
+
+      <article class="service">
+        <span class="service-num" aria-hidden="true">06</span>
+        <div class="service-body">
+          <h3 class="service-title">Решение конкретных проблем</h3>
+          <p class="service-desc">Окисление, нестабильность, посторонние тона, дефекты розлива. Диагностика причины и план действий.</p>
+        </div>
+        <span class="service-price">от 15 000&nbsp;&#8381;&thinsp;/&thinsp;выезд</span>
+      </article>
+
+    </div>
+
+    <aside class="principles">
+      <p class="principles-quote">Не беру в работу больше клиентов, чем могу качественно сопровождать. Работаю только с хозяйствами от 0,5 до 20 га, готовыми к рекомендациям.</p>
+      <p class="principles-note">Цены ориентировочные. Итоговая стоимость обсуждается после первичной диагностики задачи.</p>
+    </aside>
   </section>
 
   <!-- ══════════ RESUME ══════════ -->
