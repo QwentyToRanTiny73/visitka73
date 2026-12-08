@@ -1,6 +1,6 @@
 .work-header {
-  background: #fff;
-  border-bottom: 1px solid rgba(28, 28, 28, .12);
+  background: var(--work-surface, #fffaf3);
+  border-bottom: 1px solid var(--work-rule, #ddcfc1);
 }
 
 .work-header .work-navigation {
@@ -10,18 +10,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 20px;
-  max-width: 960px;
+  max-width: 1120px;
   padding: 10px 20px;
   margin: 0 auto;
   border: 0;
   overflow: visible;
-  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+  background: transparent;
+  font-family: var(--font-sans, system-ui, sans-serif);
 }
 
 .work-brand {
-  color: #1c1c1c;
+  color: var(--work-text, #28191b);
   text-decoration: none;
-  font: 600 1.25rem/1.2 var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font: 600 1.35rem/1.2 var(--work-brand-font, var(--font-serif, Georgia, serif));
 }
 
 .work-navigation-links {
@@ -30,7 +31,7 @@
   gap: 2px;
   max-width: 100%;
   padding: 2px;
-  border: 1px solid rgba(28, 28, 28, .16);
+  border: 1px solid var(--work-rule, #ddcfc1);
   border-radius: 6px;
 }
 
@@ -38,25 +39,69 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 4px 10px;
-  color: #5c1a1b;
+  padding: 4px 12px;
+  color: var(--work-link, #6b2737);
   text-decoration: none;
   font-size: .8125rem;
   font-weight: 600;
   border-radius: 3px;
+  transition: background-color .24s ease, color .24s ease;
 }
 
 .work-navigation-links a:hover {
-  background: #f3e8e4;
+  background: var(--work-hover, #f3e8e4);
 }
 
 .work-navigation-links [aria-current="page"],
 .work-navigation-links [aria-current="page"]:hover {
-  color: #fff;
-  background: #5c1a1b;
+  color: var(--work-current-text, #fff);
+  background: var(--work-current, #601e31);
 }
 
 .work-navigation a:focus-visible {
-  outline: 2px solid #5c1a1b;
+  outline: 2px solid var(--work-link, #6b2737);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: .28s;
+  }
+
+  .hero-content,
+  .remote-hero-content {
+    animation: hero-entrance .65s cubic-bezier(.2, .65, .25, 1) both;
+  }
+
+  @keyframes hero-entrance {
+    from { opacity: .35; transform: translateY(12px); }
+  }
+
+  @supports (animation-timeline: view()) {
+    :is(.wine-page, .remote-page) main section:not(:first-child) > h2 {
+      animation: section-entrance linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    @keyframes section-entrance {
+      from { opacity: .6; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .work-navigation-links a {
+    transition: none;
+  }
 }
